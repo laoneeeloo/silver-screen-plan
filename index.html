@@ -1,0 +1,412 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>银幕计划 · 学院双周心理影展</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#242923;font:16px/1.65 system-ui,sans-serif}header{background:#162d28;color:#fff;padding:16px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header b{letter-spacing:.13em}main{max-width:1100px;margin:auto;padding:28px 20px 60px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 87% 24%,#7b6938 0%,#354640 31%,#142c28 67%);color:#fff;padding:clamp(24px,5vw,64px);border-radius:24px;margin:16px 0 24px}.hero:after{content:'';position:absolute;right:5%;top:13%;width:34%;height:72%;border:1px solid #ffffff36;box-shadow:0 0 0 10px #ffffff0d,0 0 0 24px #ffffff0b;transform:rotate(-12deg);pointer-events:none}.hero>*{position:relative;z-index:1}.kicker{color:#edd59e;letter-spacing:.12em;font-size:14px}h1{font:700 clamp(40px,7vw,76px)/1.1 Georgia,serif;margin:14px 0}h2,h3,p{margin:0 0 12px}.muted,small{color:#53645c}.hero p{color:#e3e9df}button,input,select{font:inherit;border-radius:9px;padding:8px 13px;border:1px solid #bfcac1}button{cursor:pointer;background:#fff;color:#18362e}button:hover{background:#e6efe7}button:disabled{opacity:.45;cursor:default}.primary,.active{background:#215446;color:white;border-color:#215446}.primary:hover,.active:hover{background:#306958}nav,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}.card{background:#fff;border:1px solid #dedfd5;border-radius:15px;padding:19px;margin-bottom:12px}.grid .card{margin:0}.stat strong{display:block;font-size:32px}.bar{height:8px;border-radius:8px;background:#e6eae3;overflow:hidden}.bar i{display:block;background:#427963;height:100%}label{display:block;margin:8px 0}input:not([type=checkbox]),select{max-width:100%}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee;padding:10px 0}.note{background:#f2ead5;padding:10px 15px;border-radius:9px;margin:12px 0}a{color:#205747}footer{margin-top:24px}.role{max-width:190px}output{display:block;min-height:26px;color:#215446}
+.title-art{display:block;width:min(100%,420px);height:auto;filter:url(#title-ink)}
+.film-card button{margin:4px 5px 0 0}.real-poster{margin:-7px -7px 13px}.real-poster img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#edece5;border-radius:10px}.real-poster figcaption{font-size:13px;margin-top:4px}
+
+/* Public screening identity and shared workspace */
+:root{--ink:#17181a;--paper:#ffffff;--accent:#d9ff66;--rule:#cfcec7}
+body{background:var(--paper);color:var(--ink)}
+header{background:#101114;color:#f2f1eb;min-height:64px;padding:10px clamp(20px,4vw,64px)}
+header b{font-size:15px;letter-spacing:.15em}
+.role{border-color:#646661;background:#202124;color:#fff;min-height:44px}
+main{max-width:none;padding:0}
+.hero{margin:0;min-height:clamp(510px,72svh,780px);padding:clamp(24px,5vw,80px);border-radius:0;display:flex;flex-direction:column;justify-content:space-between;gap:64px;background:#1e2525;isolation:isolate}
+.hero:after{inset:0;width:100%;height:100%;border:0;box-shadow:none;transform:none;z-index:0;background:linear-gradient(90deg,#101213 0%,#101213eb 30%,#10121355 83%),linear-gradient(0deg,#101213 0%,transparent 75%)}
+.hero-frames{position:absolute;inset:-22% -7% -22% 33%;z-index:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;transform:rotate(-7deg);opacity:.79;pointer-events:none}
+.hero-frames img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.73);background:#283334}
+.hero-brand .kicker{color:var(--accent);font-weight:700;margin:0}
+.hero h1{margin:0 0 0 -5%;line-height:1}
+.title-art{width:min(82vw,760px)}
+.hero-program{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid #ffffff66;padding-top:24px}
+.hero-program h2{font-size:clamp(30px,5vw,66px);line-height:1.12;letter-spacing:-.045em;max-width:18ch;margin:8px 0 12px}
+.hero-program p{margin:0}
+.hero-program .program-label{color:var(--accent)}
+.hero-link{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;background:var(--accent);color:#19200f;border:1px solid var(--accent);border-radius:3px;white-space:nowrap;text-decoration:none;font-weight:700}
+.hero-link:hover{background:#ecffb8}
+.workspace,footer,output{max-width:1330px;margin-inline:auto;padding-inline:clamp(16px,4vw,54px)}
+.workspace{padding-block:28px 52px;scroll-margin-top:14px}
+.workspace nav{border-bottom:1px solid var(--rule);padding-bottom:13px;margin:0 0 22px}
+button{border-radius:3px;border-color:#a8aaa0;background:#f9f9f5;color:#20231d;min-height:44px}
+button:hover{background:#e9eadf}
+.primary,.active{background:#22251f;color:#fff;border-color:#22251f}
+.primary:hover,.active:hover{background:#404739}
+input,select{border-radius:3px;border-color:#a8aaa0;min-height:44px}
+input[type=checkbox]{min-height:auto}
+.card{border-radius:4px;border-color:var(--rule);background:#faf9f5;padding:clamp(15px,2.2vw,26px)}
+.workspace h2{font-size:clamp(24px,3vw,40px);letter-spacing:-.035em;line-height:1.2}
+.workspace .grid{gap:17px}
+.workspace .grid:has(.film-card){grid-template-columns:repeat(3,minmax(0,1fr))}
+.real-poster img{border-radius:2px}
+output{padding-bottom:12px}
+footer{border-top:1px solid var(--rule);padding-block:22px;margin-top:0}
+@media(max-width:820px){.workspace .grid:has(.film-card){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hero{min-height:520px;gap:48px}.hero-program{align-items:flex-start;flex-direction:column;gap:17px}.hero-frames{inset:-12% -65% -12% 0;opacity:.5}.hero:after{background:linear-gradient(90deg,#101213d9,#1012134d),linear-gradient(0deg,#101213 4%,transparent 75%)}.hero h1{margin-left:-4%}.title-art{width:100%}.workspace .grid:has(.film-card){grid-template-columns:1fr}.film-card label input{display:block;width:100%}.workspace nav button{flex:1 1 auto}}
+
+/* Keep the title and caption tied to the edges of the full-screen projection. */
+#app{display:contents}
+.hero{min-height:calc(100svh - 64px);padding:0 clamp(18px,4vw,64px) clamp(22px,4vw,58px);gap:36px;background:radial-gradient(ellipse at 72% 45%,#55584f,#121624 74%)}
+.hero-motion{position:absolute;inset:0;z-index:auto;pointer-events:none}
+.hero-motion video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{z-index:1;background:linear-gradient(180deg,#07090db0,transparent 46%,#090a11bf)}
+.hero-brand,.hero-program{z-index:2}
+.hero h1{margin:0;overflow:hidden;height:auto;padding-top:clamp(14px,2.1vw,34px);display:grid;place-items:start center}
+.hero .title-art{width:100%;height:auto}
+.hero-program{border-top:0;padding-top:0}
+.hero-program .hero-caption{font-size:clamp(33px,5.4vw,84px);font-weight:600;line-height:1.12;letter-spacing:-.045em;color:#fff;margin:0 0 18px}
+.hero-program .screening-meta{font-size:14px;color:#f0ede5}
+.motion-toggle{position:absolute;z-index:3;right:clamp(18px,4vw,64px);top:clamp(120px,21vw,360px);color:white;background:#14151dda;border-color:#ffffff87;pointer-events:auto}
+.motion-toggle:hover{background:#262834;color:white}
+.hero-motion:has(.motion-toggle:not([hidden])){z-index:1}
+@media(max-width:560px){.hero{min-height:calc(100svh - 64px)}.hero-program .hero-caption{font-size:clamp(29px,8vw,45px)}.motion-toggle{top:unset;bottom:22px}}
+
+/* The page scrolls natively while the workspace passes over the projection. */
+html{scroll-behavior:smooth}
+main{background:#0b0d13}
+.hero{position:sticky;top:0;z-index:0}
+.workspace{position:relative;z-index:3;width:calc(100% - clamp(12px,2vw,32px));max-width:none;margin-inline:auto;margin-top:-14px;background:var(--paper);border-radius:clamp(20px,3vw,42px) clamp(20px,3vw,42px) 0 0;padding:clamp(25px,5vw,76px) max(clamp(18px,5vw,68px),calc((100% - 1220px)/2)) 52px;scroll-margin-top:8px;box-shadow:0 -10px 40px #0004}
+.workspace nav button{min-height:44px}
+footer,output{position:relative;z-index:3;background:var(--paper);max-width:none;margin-inline:auto;width:calc(100% - clamp(12px,2vw,32px));padding-inline:max(clamp(18px,5vw,68px),calc((100% - 1220px)/2))}
+@supports (animation-timeline:scroll()){
+.hero{animation:projection-recede linear both;animation-timeline:scroll(root);animation-range:0px 70svh}
+@keyframes projection-recede{from{transform:scale(1);border-radius:0}to{transform:scale(.965);border-radius:28px}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{position:relative;animation:none}.workspace{margin-top:0}}
+
+.candidate-showcase{--progress:0;--spread:1;position:relative;z-index:2;width:calc(100% - clamp(12px,2vw,32px));margin:-14px auto 0;min-height:210svh;background:#fff;border-radius:clamp(20px,3vw,42px) clamp(20px,3vw,42px) 0 0;overflow:clip}
+.showcase-stage{position:sticky;top:0;height:100svh;min-height:420px;display:grid;place-items:center;isolation:isolate}
+.showcase-title{position:absolute;inset:7% 5% auto;margin:0;display:grid;gap:.02em;font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:clamp(52px,15vw,240px);line-height:.81;letter-spacing:-.096em;color:#15161a;transform-origin:50% 0;transform:translateY(calc(var(--progress) * -10svh)) scale(calc(1 - var(--progress) * .43));pointer-events:none}
+.showcase-title span:last-child{text-align:right}
+.showcase-films{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,13px);width:min(50vw,48svh,490px);margin-top:clamp(60px,14svh,140px)}
+.showcase-film{display:block;position:relative;padding:clamp(4px,.65vw,8px);border:1px solid #1e2025;border-radius:clamp(6px,1vw,13px);background:#fff;color:#15161a;text-decoration:none;transform:translate(calc(var(--x) * var(--spread) * 1vw),calc(var(--y) * var(--spread) * 1svh)) rotate(calc(var(--angle) * var(--spread) * 1deg));box-shadow:0 3px 10px #0a10201c}
+.showcase-film:focus-visible{z-index:2;outline:3px solid #566023;outline-offset:3px}
+.showcase-film img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 36%;border-radius:4px;background:#e6e6e7}
+.showcase-film span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(11px,1.05vw,15px);margin-top:3px}
+.candidate-showcase + .workspace{margin-top:0;border-radius:0;box-shadow:none}
+.film-card{scroll-margin-top:20px}
+@media(max-width:560px){.showcase-title{inset:13% 5% auto}.showcase-films{width:min(65vw,47svh)}.showcase-film{transform:translate(calc(var(--x) * var(--spread) * .58vw),calc(var(--y) * var(--spread) * .72svh)) rotate(calc(var(--angle) * var(--spread) * 1deg))}}
+@media(prefers-reduced-motion:reduce){.candidate-showcase{min-height:0}.showcase-stage{position:relative;height:auto;padding:30px 15px;min-height:0;gap:24px}.showcase-title{position:static;display:block;transform:none;font-size:clamp(33px,9vw,88px);letter-spacing:-.065em}.showcase-title span+span{margin-left:.2em}.showcase-films{margin-top:0;width:min(100%,420px)}.showcase-film{transform:none}}
+
+.hero{min-height:100svh}
+.archive-nav{position:fixed;z-index:10;top:clamp(9px,2vw,22px);left:50%;width:min(590px,calc(100% - 24px));margin:0;padding:6px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;background:#d9ff66;color:#17181a;border:1px solid #272a22;border-radius:12px;transform:translate(-50%,calc(-100% - 30px));visibility:hidden;transition:transform .32s cubic-bezier(.22,.8,.22,1),visibility 0s .32s}
+.archive-nav.is-visible{visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.archive-brand img{display:block;width:clamp(96px,15vw,128px);height:auto;filter:url(#title-ink) brightness(0)}
+.archive-brand{color:inherit;text-decoration:none;font-weight:800;white-space:nowrap;padding-inline:clamp(5px,2vw,14px);margin-right:auto}
+.month-control{margin:0}
+.archive-nav select,.archive-nav button{min-height:42px;background:transparent;color:inherit;border:1px solid #35392a;border-radius:8px;padding:5px clamp(8px,2vw,14px);font-size:14px;font-family:"Helvetica Neue",system-ui,sans-serif;font-weight:100}
+.archive-nav button:hover,.archive-nav select:hover{background:#efffb3}
+#login-dialog{width:min(420px,calc(100% - 28px));padding:24px;border:1px solid #1e2025;border-radius:14px;color:#17181a;background:#fff}
+#login-dialog::backdrop{background:#0b0d1390}
+#login-dialog .role{max-width:100%;background:#fff;color:#15161a}
+.showcase-month{position:absolute;z-index:1;bottom:2%;left:5%;margin:0;color:#4a4b49;font-size:14px}
+.workspace,.film-card{scroll-margin-top:88px}
+@media(prefers-reduced-motion:reduce){.archive-nav{transition:none}.showcase-month{position:static;margin:0}}
+
+.screen-intro{position:fixed;inset:0;z-index:20;pointer-events:none;animation:intro-hide 3s step-end both}
+.screen-intro::before,.screen-intro::after{content:"";position:absolute;left:0;right:0;height:50.1%;background:#030406;animation:screen-shutter 3s cubic-bezier(.63,.02,.22,1) both}
+.screen-intro::before{top:0;transform-origin:top}
+.screen-intro::after{bottom:0;transform-origin:bottom}
+.screen-intro-line{position:absolute;z-index:1;left:0;right:0;top:50%;height:2px;background:#d9e4ec;box-shadow:0 0 10px #b3d8ff66;animation:screen-line 3s linear both}
+.screen-intro-mark{position:absolute;z-index:1;left:50%;bottom:calc(50% + 14px);width:clamp(78px,10vw,148px);transform:translateX(-50%);filter:url(#title-ink);animation:screen-mark 3s ease both}
+@keyframes intro-hide{to{visibility:hidden}}
+@keyframes screen-shutter{0%,55%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes screen-line{0%{transform:scaleX(.01);opacity:0}12%{opacity:.7}38%,48%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(1);opacity:1}53%{transform:scaleX(1);opacity:.65}62%,100%{transform:scaleX(1);opacity:0}}
+@keyframes screen-mark{0%,10%{opacity:0}29%,47%{opacity:.9}48%{opacity:.25}50%,51.9%{opacity:1}52%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.screen-intro{display:none}}
+
+#film-page{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:28px 20px 70px;border:0;background:white;color:#17181a;overflow-y:auto}
+#film-page .film-card{width:min(740px,100%);box-sizing:border-box}#film-page .film-card label{display:block;margin:14px 0}#film-page .film-card input:not([type=checkbox]){width:100%;box-sizing:border-box}
+#film-page::backdrop{background:#fff}
+.film-back{position:sticky;top:0;z-index:2;border-radius:24px;background:#fff}
+.film-page-content{display:grid;justify-items:center;gap:44px;padding-top:24px}
+.selected-film-card{width:min(380px,88vw);border:1px solid #2b2b2b;border-radius:30px;padding:25px;display:grid;gap:22px;background:#fff}
+.selected-film-meta{display:flex;justify-content:space-between;gap:20px;font-size:14px;line-height:1.4}
+.selected-film-poster{width:100%;height:clamp(220px,42svh,390px);object-fit:contain;background:#f6f6f6;border-radius:12px}
+.selected-film-card h2{font-size:clamp(28px,5vw,43px);line-height:1.15;letter-spacing:-.04em;margin:0}
+.selected-film-copy{max-width:650px;text-align:center}
+.selected-theme{font-size:clamp(23px,3vw,36px);line-height:1.3}
+.selected-film-copy .actions{justify-content:center;gap:22px}
+.showcase-film{text-align:left;min-width:0;line-height:1.4;cursor:pointer}
+body:has(#film-page[open]){overflow:hidden}
+
+.candidate-showcase{--cover:0;min-height:290svh}
+.showcase-stage{overflow:hidden}
+.showcase-films{transform:scale(calc(1 - var(--cover) * .68));opacity:calc(1 - var(--cover));transform-origin:50% 50%}
+.cover-stage{position:absolute;inset:0;display:grid;place-items:center;padding:78px 16px 30px;pointer-events:none;z-index:3;transform:translateY(calc((1 - var(--cover)) * 112svh))}
+.scroll-cover{pointer-events:auto;width:min(390px,86vw);max-height:calc(100svh - 115px);gap:14px;padding:22px;background:#fff;box-shadow:0 18px 60px #00000020}
+.scroll-cover .selected-film-poster{height:clamp(110px,37svh,340px)}
+.scroll-cover h3{text-align:center;font-size:clamp(23px,4vw,37px);margin:0;line-height:1.15}
+.scroll-cover button{width:100%;margin:0}
+@media(prefers-reduced-motion:reduce){.candidate-showcase{min-height:0}.showcase-films{transform:none;opacity:1}.cover-stage{position:relative;transform:none;padding:24px 0;display:block}.scroll-cover{max-height:none}}
+
+.screening-settings{position:relative;z-index:3;margin:0 auto;width:calc(100% - clamp(12px,2vw,32px));padding:32px 24px 70px;background:#fff;text-align:center}
+.screening-settings h2{font-size:clamp(28px,3vw,42px);line-height:1.2;margin:0 0 25px;letter-spacing:-.04em}
+.screening-settings form{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;text-align:left}
+.screening-settings label{margin:0;font-size:14px;color:#51524e}
+.screening-settings input{display:block;width:100%;margin-top:7px;background:transparent;border:0;border-bottom:1px solid #bdbfba;border-radius:0;padding:8px 0;font-size:18px;color:#17181a}
+.screening-settings label:nth-child(2){grid-column:span 2}
+.screening-settings button{grid-column:1/-1;justify-self:center;margin-top:12px;padding:10px 25px}
+.screening-settings + .workspace{margin-top:0;border-radius:0;box-shadow:none}
+@media(max-width:560px){.screening-settings form{grid-template-columns:1fr 1fr}.screening-settings label:nth-child(1),.screening-settings label:nth-child(2){grid-column:1/-1}.screening-settings{padding:28px 20px 45px}}
+
+#film-page{background:transparent;padding:50px 20px;cursor:default}
+#film-page::backdrop{background:rgba(255,255,255,.12)}
+#film-page .film-page-content{display:block;width:min(760px,92vw);margin:auto;padding:28px;background:white;border:1px solid #222;border-radius:28px;box-sizing:border-box;box-shadow:0 25px 90px #0002;transform:translate(var(--origin-x,0px),var(--origin-y,0px)) scale(.22);opacity:0;transition:transform .5s cubic-bezier(.2,.75,.2,1),opacity .25s}
+#film-page.film-expanded .film-page-content{transform:translate(0,0) scale(1);opacity:1}
+#film-page .selected-film-card{margin:auto;max-width:100%;box-sizing:border-box}
+#film-page .selected-film-copy{margin:30px auto}
+#film-page .film-back{position:fixed;top:12px;right:20px;z-index:2}
+.showcase-film{transition:scale .45s,opacity .45s}
+body.film-focused .showcase-film{scale:.65;opacity:.45}
+@media(prefers-reduced-motion:reduce){#film-page .film-page-content,.showcase-film{transition:none}}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="title-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.18 0 0 0 -0.11"/></filter></defs></svg>
+<nav class="archive-nav" id="archive-nav" aria-label="片单导航" inert>
+<a class="archive-brand" href="#top"><img src="title.png" alt="银幕计划"></a>
+<label class="month-control"><select id="archive-month" aria-label="选择片单月份"></select></label>
+<button type="button" id="login-open">Login</button>
+</nav>
+<dialog id="login-dialog" aria-labelledby="login-title">
+<form method="dialog"><h2 id="login-title">Login</h2><p>选择演示身份</p><select class="role" id="role" aria-label="切换演示身份"><option value="lead">李老师 · 负责人</option><option value="student">学生视角</option><option value="staff">陈老师 · 现场</option><option value="viewer">王老师 · 查看</option></select><div class="actions"><button value="cancel">取消</button><button class="primary" value="apply">进入</button></div></form>
+</dialog>
+<div class="screen-intro" aria-hidden="true"><span class="screen-intro-line"></span><img class="screen-intro-mark" src="title.png" alt=""></div>
+<dialog id="film-page" aria-labelledby="selected-film-title"><button type="button" class="film-back">返回片单</button><div class="film-page-content"></div></dialog>
+<main id="top"><div id="app"></div><output id="message" aria-live="polite"></output><footer><small>互动演示 · 请使用虚构姓名。演示记录保存在当前浏览器。</small></footer></main>
+<script>
+const films=[
+ {name:'心灵奇旅',platform:'腾讯视频',url:'https://v.qq.com/x/search/?q=心灵奇旅',minutes:101,tags:'期末 考试 表现 压力 毕业 求职 自我 方向',scene:'乔实现演出目标后，发现自己的感受与预想不同。',question:'当一件大事结束后，我们还可以从哪些日常经历获得意义？'},
+ {name:'头脑特工队',platform:'爱奇艺',url:'https://so.iqiyi.com/so/q_头脑特工队',minutes:95,tags:'开学 新生 归属 情绪 压力 适应',scene:'莱莉搬家后，发现自己很难向家人说出对旧生活的想念。',question:'当环境改变时，表达难过可能怎样帮助我们获得支持？'},
+ {name:'奇迹男孩',platform:'腾讯视频',url:'https://v.qq.com/x/search/?q=奇迹男孩',minutes:113,tags:'新生 开学 关系 归属 友谊',scene:'奥吉第一次进入学校时，同学对他的反应并不相同。',question:'在新集体里，哪些具体行为能让人感受到接纳？'}
+,
+{"name": "飞屋环游记", "english": "UP", "platform": "腾讯视频", "url": "https://v.qq.com/x/search/?q=飞屋环游记", "minutes": 96, "tags": "毕业 失落 改变", "scene": "卡尔在旅途中逐渐改变对旧屋的理解。", "question": "告别之后，我们怎样保留一段关系带来的影响？"},
+{"name": "寻梦环游记", "english": "COCO", "platform": "腾讯视频", "url": "https://v.qq.com/x/search/?q=寻梦环游记", "minutes": 105, "tags": "家庭 记忆 告别", "scene": "米格尔再次唱起家人熟悉的歌。", "question": "家庭记忆如何影响我们理解自己？"},
+{"name": "美食总动员", "english": "RATATOUILLE", "platform": "腾讯视频", "url": "https://v.qq.com/x/search/?q=美食总动员", "minutes": 111, "tags": "期末 表现 自我 求职", "scene": "雷米面对别人对自身能力的预设。", "question": "标签会怎样改变一个人尝试新事物的机会？"},
+{"name": "疯狂动物城", "english": "ZOOTOPIA", "platform": "腾讯视频", "url": "https://v.qq.com/x/search/?q=疯狂动物城", "minutes": 108, "tags": "开学 归属 偏见 求职", "scene": "朱迪发现自己的判断也受到刻板印象影响。", "question": "认识到自己的偏见后，可以怎样修正它？"},
+{"name": "超能陆战队", "english": "BIG HERO 6", "platform": "腾讯视频", "url": "https://v.qq.com/x/search/?q=超能陆战队", "minutes": 102, "tags": "失落 朋辈 支持", "scene": "小宏在队友的陪伴下逐渐重新投入生活。", "question": "朋友怎样提供支持，同时尊重对方的节奏？"},
+{"name": "机器人总动员", "english": "WALL·E", "platform": "腾讯视频", "url": "https://v.qq.com/x/search/?q=机器人总动员", "minutes": 98, "tags": "关系 孤独 连接", "scene": "瓦力试着与刚相识的伊娃建立联系。", "question": "一段关系初期，哪些行动能让人感到被回应？"},
+{"name":"楚门的世界","minutes":103,"genre":"科幻讽刺","tags":"毕业 自我 选择","scene":"楚门开始尝试离开一切都熟悉的小镇。","question":"当身边人对我们的未来已有期待时，怎样区分自己的意愿？","platform":"腾讯视频","url":"https://v.qq.com/x/search/?q=%E6%A5%9A%E9%97%A8%E7%9A%84%E4%B8%96%E7%95%8C"},
+{"name":"爆裂鼓手","minutes":107,"genre":"音乐剧情","tags":"期末 压力 表现","scene":"安德鲁在高压训练中逐步把个人价值和演奏表现绑在一起。","question":"高标准和羞辱式训练之间的界线在哪里？","platform":"腾讯视频","url":"https://v.qq.com/x/search/?q=%E7%88%86%E8%A3%82%E9%BC%93%E6%89%8B"},
+{"name":"当幸福来敲门","minutes":117,"genre":"家庭传记","tags":"毕业 求职 家庭 压力","scene":"克里斯在找工作期间还要维持孩子的日常生活。","question":"困境中有哪些外部支持能改变一个人的处境？","platform":"腾讯视频","url":"https://v.qq.com/x/search/?q=%E5%BD%93%E5%B9%B8%E7%A6%8F%E6%9D%A5%E6%95%B2%E9%97%A8"},
+{"name":"十月的天空","minutes":108,"genre":"成长剧情","tags":"开学 家庭 生涯 选择","scene":"霍默开始试制火箭，面对家人对他职业选择的期待。","question":"哪些经历能让原本遥远的志向变得可尝试？","platform":"腾讯视频","url":"https://v.qq.com/x/search/?q=%E5%8D%81%E6%9C%88%E7%9A%84%E5%A4%A9%E7%A9%BA"},
+{"name":"实习生","minutes":121,"genre":"职场喜剧","tags":"毕业 求职 适应 关系","scene":"本在新团队里用观察和行动逐渐建立信任。","question":"加入新团队时，可以用什么方式建立互信？","platform":"腾讯视频","url":"https://v.qq.com/x/search/?q=%E5%AE%9E%E4%B9%A0%E7%94%9F"},
+{"name":"白日梦想家","minutes":114,"genre":"冒险剧情","tags":"毕业 方向 改变 自我","scene":"沃尔特离开熟悉的工作场景，踏上真正的旅程。","question":"从设想到行动，哪个小步骤最能减少不确定感？","platform":"腾讯视频","url":"https://v.qq.com/x/search/?q=%E7%99%BD%E6%97%A5%E6%A2%A6%E6%83%B3%E5%AE%B6"},
+{"name": "火星救援", "genre": "科幻冒险"},{"name": "点球成金", "genre": "体育传记"},{"name": "隐藏人物", "genre": "科学传记"},{"name": "驭风男孩", "genre": "成长剧情"},{"name": "幸福终点站", "genre": "剧情喜剧"},{"name": "冰上轻驰", "genre": "体育喜剧"},{"name": "阿基拉和拼字大赛", "genre": "校园成长"},{"name": "卡推女王", "genre": "体育传记"},{"name": "嗝嗝老师", "genre": "校园剧情"},{"name": "地球上的星星", "genre": "校园家庭"},{"name": "热血教师", "genre": "校园传记"},{"name": "一个都不能少", "genre": "校园剧情"},{"name": "放牛班的春天", "genre": "音乐剧情"},{"name": "功夫梦", "genre": "动作成长"},{"name": "百鸟朝凤", "genre": "音乐剧情"},{"name": "那山那人那狗", "genre": "家庭剧情"},{"name": "我的父亲母亲", "genre": "家庭爱情"},{"name": "爱·回家", "genre": "家庭剧情"},{"name": "步履不停", "genre": "家庭剧情"},{"name": "海街日记", "genre": "家庭剧情"},{"name": "米其林情缘", "genre": "美食喜剧"}
+];
+const key='after-screen-demo-v1';
+const seed={date:'2026-12-11',topic:'期末前 · 表现压力与自我评价',duration:150,seats:3,stock:2,chosen:0,published:false,checks:{},votes:null,rows:[{id:'D01',name:'同学甲',status:'confirmed',ticket:'approved'},{id:'D02',name:'同学乙',status:'booked',ticket:'none'}]};
+let s=JSON.parse(localStorage.getItem(key)||'null')||structuredClone(seed), role='lead', tab='plan';
+if(!s.published && s.chosen>=3 && s.chosen<9)s.chosen=0;
+const app=document.querySelector('#app'), msg=document.querySelector('#message');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(label,action,value='',style='',disabled=false)=>'<button class="'+style+'" data-action="'+action+'" data-value="'+value+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+const counts=()=>({active:s.rows.filter(r=>['booked','confirmed'].includes(r.status)).length,confirmed:s.rows.filter(r=>r.status==='confirmed').length, waiting:s.rows.filter(r=>r.status==='waiting').length, arrived:s.rows.filter(r=>r.arrived).length, returned:s.rows.filter(r=>r.redeemed).length, approved:s.rows.filter(r=>r.ticket==='approved'&&r.status!=='cancelled').length});
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const statuses={booked:'待确认',confirmed:'已确认',waiting:'候补',cancelled:'已取消'};
+const save=note=>{localStorage.setItem(key,JSON.stringify(s)); render();msg.textContent=note||''};
+function candidates(){return films.map((f,i)=>({i,f,score:(f.tags||'').split(' ').filter(t=>s.topic.includes(t)).length})).filter(({f,i})=>(i<3||i>=9)&&f.minutes+25<=s.duration).sort((a,b)=>b.score-a.score).slice(0,9)}
+const heroMedia=document.createElement('div');
+heroMedia.className='hero-motion';
+heroMedia.innerHTML='<video muted playsinline loop preload="none" aria-hidden="true"></video>';
+const heroVideo=heroMedia.querySelector('video');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function setHeroMotion(){
+ if(reducedMotion.matches){heroVideo.pause();return}
+ heroVideo.muted=true;
+ if(!heroVideo.getAttribute('src'))heroVideo.src='screen-motion.mp4';
+ heroVideo.play().catch(()=>{});
+}
+reducedMotion.addEventListener('change',setHeroMotion);
+const monthLabels=Array.from({length:12},(_,month)=>new Intl.DateTimeFormat('en',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2026,month,1))));
+const currentMonth=Number(new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()))-1;
+let shownMonth=currentMonth;
+const archiveNav=document.querySelector('#archive-nav');
+const monthSelect=document.querySelector('#archive-month');
+const loginDialog=document.querySelector('#login-dialog');
+const roleSelect=document.querySelector('#role');
+monthSelect.innerHTML=monthLabels.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
+monthSelect.value=String(shownMonth);
+monthSelect.onchange=()=>{shownMonth=Number(monthSelect.value);render();};
+document.querySelector('#login-open').onclick=()=>{roleSelect.value=role;loginDialog.returnValue='';loginDialog.showModal();};
+loginDialog.onclose=()=>{
+ if(loginDialog.returnValue!=='apply')return;
+ role=roleSelect.value;tab=role==='lead'?'plan':role==='staff'?'desk':'report';
+ render();msg.textContent='';
+ document.querySelector('#workspace').scrollIntoView();
+};
+const monthlyPrograms=[
+ {theme:'寒假前 · 复盘与休整',films:[0,3,1,14,9,13,11,2,12]},
+ {theme:'假期 · 家庭相处与彼此理解',films:[4,2,11,12,13,9,14,3,10]},
+ {theme:'春季开学 · 重回校园与寻找归属',films:[2,1,6,13,12,14,9,11,10]},
+ {theme:'春日探索 · 兴趣与行动',films:[12,14,5,9,13,11,2,10,0]},
+ {theme:'心理健康月 · 情绪与同伴支持',films:[1,7,2,13,11,14,9,12,10]},
+ {theme:'毕业季 · 告别与角色转换',films:[3,9,14,0,13,11,12,2,10]},
+ {"theme": "暑期实践 · 职业探索与协作", "films": [13, 11, 5, 0, 16, 17, 18, 19, 35]},
+ {"theme": "开学前 · 新环境与行动勇气", "films": [14, 9, 3, 7, 15, 20, 21, 22, 28]},
+ {"theme": "新生季 · 校园归属与多元成长", "films": [2, 1, 6, 12, 23, 24, 25, 26, 27]},
+ {"theme": "秋日 · 家庭记忆与代际理解", "films": [4, 8, 10, 29, 30, 31, 32, 33, 34]},
+ {theme:'秋冬交替 · 失落与陪伴',films:[3,7,2,11,1,13,12,14,9]},
+ {theme:'期末前 · 表现压力与自我评价',films:[10,0,1,12,11,2,9,13,14]},
+];
+function monthlyCandidates(){
+ return monthlyPrograms[shownMonth].films.map(i=>({i,f:films[i]}));
+}
+const scatter=[[-29,-21,-10],[1,-27,7],[29,-15,-6],[-33,1,5],[3,-3,-8],[32,5,9],[-25,22,-7],[0,27,5],[26,21,-5]];
+const filmPage=document.querySelector('#film-page');
+function closeFilmCard(){
+ filmPage.classList.remove('film-expanded');
+ setTimeout(()=>{filmPage.close();document.body.classList.remove('film-focused')},280);
+}
+filmPage.querySelector('.film-back').onclick=closeFilmCard;
+filmPage.addEventListener('click',e=>{if(e.target===filmPage||e.target.classList.contains('film-page-content'))closeFilmCard()});
+filmPage.addEventListener('cancel',e=>{e.preventDefault();closeFilmCard()});
+function openFilmCard(index){
+ const f=films[index], art=posters[index];
+ if(!f||!art)return;
+ const genre=f.genre||(['动画','动画','校园家庭剧情'][index]||'动画');
+ const theme=monthlyPrograms[shownMonth].theme;
+ filmPage.querySelector('.film-page-content').innerHTML='<article class="selected-film-card"><div class="selected-film-meta"><span>'+monthLabels[shownMonth]+'<br>银幕计划</span><span>'+esc(genre)+(f.minutes?'<br>'+f.minutes+' 分钟':'')+'</span></div><img class="selected-film-poster" src="'+esc(art.image)+'" alt="《'+esc(f.name)+'》海报" referrerpolicy="no-referrer"><h2 id="selected-film-title">'+esc(f.name)+'</h2></article><div class="selected-film-copy"><p class="selected-theme">'+esc(theme)+'</p>'+(f.question?'<p>'+esc(f.question)+'</p>':'')+'<p class="muted">候选影片 · 内容、片源及放映依据待核验</p><div class="actions"><a target="_blank" rel="noopener" href="'+esc(art.source)+'">海报来源</a><a target="_blank" rel="noopener" href="https://search.bilibili.com/bangumi?keyword='+encodeURIComponent(f.name)+'">哔哩哔哩查找正片</a></div></div>';
+ if(role==='lead')filmPage.querySelector('.film-page-content').insertAdjacentHTML('beforeend',filmDetails(index)+'<p id="film-feedback" role="status"></p>');
+ if(!filmPage.open){
+ const source=app.querySelector('.showcase-film[data-value="'+index+'"]');
+ const rect=source?.getBoundingClientRect();
+ filmPage.style.setProperty('--origin-x',rect?(rect.left+rect.width/2-innerWidth/2)+'px':'0px');
+ filmPage.style.setProperty('--origin-y',rect?(rect.top+rect.height/2-innerHeight/2)+'px':'0px');
+ filmPage.showModal();document.body.classList.add('film-focused');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>filmPage.classList.add('film-expanded')));
+ }
+ filmPage.scrollTop=0;
+}
+let previewFilm=null;
+function coverCard(index){
+ const f=films[index];
+ return '<article class="selected-film-card scroll-cover"><div class="selected-film-meta"><span>'+monthLabels[shownMonth]+'<br>银幕计划</span><span>'+esc(f.genre||'候选影片')+'</span></div><img class="selected-film-poster" src="'+esc(posters[index].image)+'" alt="《'+esc(f.name)+'》海报" referrerpolicy="no-referrer"><h3>'+esc(f.name)+'</h3>'+button('查看电影','open-film',index)+'</article>';
+}
+function candidateShowcase(){
+ const picks=monthlyCandidates();
+ if(!picks.length)return '';
+ const featured=picks.some(x=>x.i===previewFilm)?previewFilm:picks[0].i;
+ const cards=picks.map(({f,i},position)=>{
+  const [x,y,angle]=scatter[position];
+  return '<button type="button" class="showcase-film" data-action="preview-film" data-value="'+i+'" style="--x:'+x+';--y:'+y+';--angle:'+angle+'" aria-label="查看《'+esc(f.name)+'》"><img src="'+esc(posters[i].image)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(f.name)+'</span></button>';
+ }).join('');
+ return '<section class="candidate-showcase" aria-labelledby="candidate-title"><div class="showcase-stage"><h2 id="candidate-title" class="showcase-title"><span>Candidate</span><span>(Films)</span></h2><div class="showcase-films">'+cards+'</div><div class="cover-stage">'+coverCard(featured)+'</div></div></section>';
+}
+let showcaseFrame=0;
+function updateShowcase(){
+ showcaseFrame=0;
+ const scene=app.querySelector('.candidate-showcase');
+ const boundary=scene||app.querySelector('#workspace');
+ const showNav=Boolean(boundary&&boundary.getBoundingClientRect().top<=1);
+ archiveNav.classList.toggle('is-visible',showNav);
+ archiveNav.inert=!showNav;
+ if(!scene||reducedMotion.matches)return;
+ const stage=scene.firstElementChild;
+ const travel=Math.max(1,scene.offsetHeight-stage.offsetHeight);
+ const entryDistance=document.documentElement.clientHeight;
+ const progress=Math.max(0,Math.min(1,(entryDistance-scene.getBoundingClientRect().top)/(entryDistance+travel)));
+ const settle=Math.min(1,progress/.55);
+ const cover=Math.max(0,Math.min(1,(progress-.53)/.38));
+ scene.style.setProperty('--cover',cover);
+ scene.style.setProperty('--progress',progress);
+ scene.style.setProperty('--spread',1-settle*(2-settle));
+}
+function queueShowcase(){
+ if(!showcaseFrame)showcaseFrame=requestAnimationFrame(updateShowcase);
+}
+addEventListener('scroll',queueShowcase,{passive:true});
+addEventListener('resize',queueShowcase);
+reducedMotion.addEventListener('change',queueShowcase);
+function render(){
+ const c=counts(), f=films[s.chosen];
+ const tabs=role==='lead'?[['plan','选片与发布'],['desk','现场名单'],['report','结案报表']]:role==='staff'?[['desk','现场名单'],['report','结案报表']]:role==='viewer'?[['report','结案报表']]:[];
+ const hero='<section class="hero"><div class="hero-brand"><h1><img class="title-art" src="title.png" alt="银幕计划"></h1></div><div class="hero-program"><div><p class="hero-caption">每两周，一部电影。<br>散场后，聊聊它。</p></div><a class="hero-link" href="#workspace">'+({lead:'进入活动筹备',student:s.published?'查看报名':'参与选片',staff:'打开现场名单',viewer:'查看结案报表'})[role]+'</a></div></section>';
+ const nav='<nav>'+tabs.map(([k,n])=>button(n,'tab',k,k===tab?'active':'')).join('')+'</nav>';
+ const resumeMotion=heroMedia.isConnected&&!heroVideo.paused;
+ app.innerHTML=hero+candidateShowcase()+(role==='lead'?screeningSettings():'')+'<section class="workspace" id="workspace">'+nav+(role==='student'?student(c):tab==='plan'?plan():tab==='desk'?desk(c):report(c))+'</section>';
+ app.querySelector('.hero').prepend(heroMedia);
+ if(resumeMotion)setHeroMotion();
+ queueShowcase();
+
+}
+const posters=[{"image":"https://images.squarespace-cdn.com/content/v1/51cdafc4e4b09eb676a64e68/1608898616194-WHEDXKLZNGL9PSGXT1E5/soul_poster.jpg","source":"https://parallax-pixar.squarespace.com/feature-films-launch"},{"image":"https://www.rotoscopers.com/wp-content/uploads/2015/03/inside-out-final-poster-pixar.jpg","source":"https://www.rotoscopers.com/2015/03/05/official-theatrical-poster-for-pixars-inside-out-revealed/"},{"image":"https://m.media-amazon.com/images/M/MV5BMTAzOTY3MTY3NTleQTJeQWpwZ15BbWU4MDQ3Mzg2MTMy._V1_.jpg","source":"https://www.imdb.com/title/tt2543472/mediaviewer/rm3952091648/"},{"image":"https://filmartgallery.com/cdn/shop/files/Up-Vintage-Movie-Poster-Original_1d354f3b_5000x.jpg?v=1771955706","source":"https://filmartgallery.com/products/up"},{"image":"https://www.impawards.com/2017/posters/coco_ver7_xxlg.jpg","source":"https://www.impawards.com/2017/coco_ver7_xxlg.html"},{"image":"https://static.cinemagia.ro/img/db/movie/01/65/60/ratatouille-603410l.jpg","source":"https://www.cinemagia.ro/filme/ratatouille-16560/"},{"image":"https://cdn.shopify.com/s/files/1/0668/3983/8945/products/zootopia-us-one-sheet-cast-style-2016-original-release-posterpalacecom-254252.jpg?v=1671388069","source":"https://www.posterpalace.com/products/zootopia-1"},{"image":"https://www.impawards.com/2014/posters/big_hero_six_xlg.jpg","source":"https://www.impawards.com/2014/big_hero_six_xlg.html"},{"image":"https://www.moviemeter.nl/images/cover/41000/41652.jpg?cb=1362910179","source":"https://www.moviemeter.nl/film/41652/info/filtered"},{"image":"https://moviesmoviesmovies.co.uk/cdn/shop/files/The_Truman_Show_1998_Original_US_One_Sheet_Movie_Poster.jpg?v=1763582564","source":"https://moviesmoviesmovies.co.uk/products/the-truman-show-1998-original-us-one-sheet-movie-poster"},{"image":"https://doppiaw.wordpress.com/wp-content/uploads/2015/09/whiplash-2014-tt2582802-poster.jpg","source":"https://www.dcleaguers.it/forum/index.php?topic=20837.0"},{"image":"https://image11.m1905.cn/uploadfile/2008/0911/103914337.jpg","source":"https://www.1905.com/newgallery/hdpic/60911.shtml"},{"image":"https://m.media-amazon.com/images/M/MV5BMDU0M2I3ODUtZDAyYy00NThhLWIwNjQtZGNmNTNjZDIxODM4XkEyXkFqcGc%40._V1_.jpg","source":"https://www.imdb.com/title/tt0132477/"},{"image":"https://images.fandango.com/ImageRenderer/0/0/redesign/static/img/default_poster--dark-mode.png/0/images/masterrepository/Fandango/179883/theinternnewposter.jpg","source":"https://www.fandango.com/the-intern-179883/movie-overview"},{"image":"https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p10016880_p_v12_ap.jpg","source":"https://www.rottentomatoes.com/m/the_secret_life_of_walter_mitty_2013"},{"image": "https://velociraptor256.wordpress.com/wp-content/uploads/2015/10/martian-poster.jpg", "source": "https://velociraptor256.wordpress.com/2015/10/01/film-review-the-martian/"},{"image": "https://cdn.shopify.com/s/files/1/1416/8662/products/moneyball_2011_advance_original_film_art_f6e854ee-a3e4-407c-9805-aef25ef4512e_2000x.jpg?v=1588956874", "source": "https://www.originalfilmart.com/products/moneyball-2011"},{"image": "https://www.originalfilmart.com/cdn/shop/products/Hidden_Figures_2017_bus_original_film_art_1200x.jpg?v=1579320666", "source": "https://www.originalfilmart.com/products/hidden-figures"},{"image": "https://www.impawards.com/intl/uk/tv/posters/boy_who_harnessed_the_wind_ver2_xxlg.jpg", "source": "https://www.impawards.com/intl/uk/tv/boy_who_harnessed_the_wind_ver2_xxlg.html"},{"image": "https://mr.comingsoon.it/imgdb/locandine/big/1327.jpg", "source": "https://www.comingsoon.it/film/the-terminal/1327/scheda/"},{"image": "https://cdn.posteritati.com/posters/000/000/077/865/cool-runnings-md-web.jpg", "source": "https://posteritati.com/poster/60015/cool-runnings-original-1993-japanese-b2-movie-poster"},{"image": "https://www.movieinsider.com/images/p/600/4383_m1227846809.jpg", "source": "https://www.movieinsider.com/m1764/akeelah-and-the-bee"},{"image": "https://s.movieinsider.com/images/p/369636_m1472604210.jpg", "source": "https://www.movieinsider.com/posters/369636"},{"image": "https://i.pinimg.com/originals/4b/36/83/4b3683f5efd65f86ca74e4e066abc15a.jpg", "source": "https://www.pinterest.com/pin/603060206326439767/"},{"image": "https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2025/09/MV5BNjVmMTlkNGYtYTM2OC00Yjc2LWIyYmQtMDY4ZmU1MWRlMjA3XkEyXkFqcGc_V1_ITG-1756724044729.jpg?size=%2A%3A900", "source": "https://www.indiatoday.in/visualstories/entertainment/7-hindi-films-to-relive-childhood-258422-01-09-2025"},{"image": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2F8%2Fgracenote%2F876492ed581a04ea7de2f3fcd300981e.jpg", "source": "https://watch.plex.tv/movie/the-ron-clark-story"},{"image": "https://www.ecartelera.com/carteles/8400/8401/001_m.jpg", "source": "https://www.ecartelera.com/peliculas/ni-uno-menos/"},{"image": "https://resize-image.vocus.cc/resize?norotation=true&quality=40&sign=OLpC9Ec0vbp4KtIhz7Z4JKwI5jZsjXXGEF0ZiQuSeYg&url=https%3A%2F%2Fimages.vocus.cc%2F218708ba-02f5-4c22-a888-6ea58ab01f92.jpg&width=400", "source": "https://vocus.cc/article/620b883efd8978000162cd39"},{"image": "https://i.ebayimg.com/00/s/MTYwMFgxMDgw/z/K9UAAOSwLtxmiww3/%24_57.JPG?set_id=880000500F", "source": "https://www.ebay.com/itm/335475730453"},{"image": "https://www.impawards.com/intl/china/2016/posters/bai_niao_chao_feng_ver2_xxlg.jpg", "source": "https://www.impawards.com/intl/china/2016/bai_niao_chao_feng_ver2_xxlg.html"},{"image": "https://i.ebayimg.com/00/s/MTYwMFgxMTM3/z/oLkAAOSw7Glj6tuG/%24_57.JPG?set_id=880000500F", "source": "https://www.ebay.com/itm/385537296992"},{"image": "https://m.media-amazon.com/images/M/MV5BOWU1YWE4YzYtOTg1ZS00NzYxLTg2ZGYtOGUwNDE1MjM3MWE1XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg", "source": "https://www.imdb.com/title/tt0235060/mediaviewer/rm2846060288/"},{"image": "https://briansfilmlog.files.wordpress.com/2009/03/the_way_home-781951725-large.jpg", "source": "https://briansfilmlog.wordpress.com/2009/03/06/the-way-home-2002/"},{"image": "https://celluloid-dreams.com/wp-content/smush-webp/2025/01/cover_full.png.webp", "source": "https://celluloid-dreams.com/films/still-walking/"},{"image": "https://jccc.on.ca/sites/default/files/imgs/event/thumb/our-little-sister-new-poster%20%281%29.jpg", "source": "https://jccc.on.ca/"},{"image": "https://2.bp.blogspot.com/-Ou0RQDSjfbE/VqO1wNImUdI/AAAAAAAAGeI/8UZfWniuj2s/s1600/hundred-foot-journey-vertical-big.jpg", "source": "https://bearpathmovies.blogspot.com/2016/02/the-hundred-foot-journey-2014-betyg-710.html"}];
+function poster(f,i){
+ const {image,source}=posters[i];
+ return '<figure class="real-poster"><a href="'+esc(source)+'" target="_blank" rel="noopener"><img alt="《'+f.name+'》发行海报" src="'+esc(image)+'" width="360" height="540" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><a href="'+esc(source)+'" target="_blank" rel="noopener">海报来源</a></figcaption></figure>';
+}
+function screeningSettings(){
+ return '<section class="screening-settings" aria-labelledby="settings-title"><h2 id="settings-title">本期设置</h2><form id="settings"><label>放映日期 <input required type="date" name="date" value="'+s.date+'"></label><label>校园节点／心理学主题 <input required name="topic" value="'+esc(s.topic)+'"></label><label>总时长（分钟） <input required type="number" name="duration" min="30" max="300" value="'+s.duration+'"></label><label>可用座位 <input required type="number" name="seats" min="1" max="300" value="'+s.seats+'"></label><label>票根库存 <input required type="number" name="stock" min="0" max="300" value="'+s.stock+'"></label><button class="primary" '+(s.published?'disabled':'')+'>更新设置并生成候选</button></form></section>';
+}
+function filmDetails(i){
+ const f=films[i],v=s.checks[i]||{};
+ return '<article class="card film-card" id="film-'+i+'"><small>'+(f.genre||['动画','动画','校园家庭剧情'][i]||'动画')+' · '+(f.minutes||'待核验')+' 分钟 · 映后预留 25 分钟</small><h3>《'+f.name+'》</h3><p><b>本期关联</b> '+esc(s.topic)+'。'+esc(f.scene||'具体情节关联待补充')+'</p><p><b>映后提问</b> '+esc(f.question||'映后讨论问题待补充')+'</p><p><a target="_blank" rel="noopener" href="'+esc(f.url||('https://search.bilibili.com/bangumi?keyword='+encodeURIComponent(f.name)))+'">'+esc(f.platform||'哔哩哔哩')+' · 平台搜索</a> · <a target="_blank" rel="noopener" href="https://search.bilibili.com/bangumi?keyword='+encodeURIComponent(f.name)+'">哔哩哔哩 · 影视搜索</a></p><label>官方正片链接 <input type="url" id="url'+i+'" value="'+esc(v.url)+'" placeholder="粘贴核验后的正片页"></label><label>观看条件 <input id="terms'+i+'" value="'+esc(v.terms)+'" placeholder="例如会员"></label><label>放映依据 <input id="proof'+i+'" value="'+esc(v.proof)+'" placeholder="例如授权记录编号"></label><label>审看发现或观影提示 <input id="review-note'+i+'" value="'+esc(v.note)+'" placeholder="可填写版本时间点、疑点或提示"></label><label>疑点依据链接 <input type="url" id="review-source'+i+'" value="'+esc(v.source)+'" placeholder="有疑点或提示时填写"></label><label><input type="checkbox" id="review-ok'+i+'" '+(v.reviewed?'checked':'')+'> 已审看拟播放版本，符合学院放映要求</label>'+button('保存核验','verify',i,'',s.published)+button(i===s.chosen?'已选为本期影片':'设为本期影片','choose',i,'',s.published||i===s.chosen)+(v.reviewed?'<p><small>内容、片源及放映依据已登记 · '+esc(v.at)+'</small></p>':'<p><small>片源及放映依据待核验</small></p>')+'</article>';
+}
+function plan(){
+ return '<p class="muted">点击 Candidate (Films) 中的电影，查看详情、登记核验并选择本期影片。</p><p>本期已选：'+esc(films[s.chosen].name)+'</p><div class="actions">'+button('发布报名','publish','','primary',s.published)+button('使用模拟核验并发布','simulate','','',s.published)+'</div>';
+}
+
+function student(c){
+ const r=s.rows.find(x=>x.id==='DEMO');
+ if(!s.published)return '<section class="card"><h2>观影意向</h2><p>若本期时间合适，你最想看哪部？</p>'+candidates().map(({i,f})=>button(f.name,'vote',i,s.votes===String(i)?'active':'')).join('')+button('这个时间来不了','vote','no',s.votes==='no'?'active':'')+'</section>';
+ if(r&&r.status!=='cancelled')return '<section class="card"><h2>我的本期报名</h2><p>'+esc(r.name)+' · '+statuses[r.status]+'</p>'+(r.status!=='waiting'?'<p>签到凭证 <strong>'+r.id+'</strong></p>':'<p>有空位时会按顺序递补。</p>')+'<p>票根 '+({none:'未申请',pending:'待审核',approved:r.redeemed?'已领取':'审核通过'})[r.ticket]+'</p><div class="actions">'+button('确认到场','confirm','','primary',r.status!=='booked')+button('取消报名','cancel','','',r.arrived)+'</div></section>';
+ return '<section class="card"><h2>'+ (c.active>=s.seats?'加入候补':'报名观影')+'</h2><p>剩余座位 '+Math.max(0,s.seats-c.active)+' · 每人可申请一张票根</p><form id="signup"><label>演示姓名 <input name="name" required maxlength="24" placeholder="例如 小林"></label><label><input name="ticket" type="checkbox"> 申请票根</label><button class="primary">提交</button></form></section>';
+}
+function desk(c){
+ return '<section class="card"><h2>现场名单</h2><p>已签到 '+c.arrived+' 人 · 票根已发 '+c.returned+' 份</p>'+s.rows.filter(r=>r.status!=='cancelled').map(r=>'<div class="row"><span><b>'+esc(r.name)+'</b> · '+r.id+' · '+statuses[r.status]+'</span><div class="actions">'+(r.ticket==='pending'?button('审核通过','approve',r.id,'',c.approved>=s.stock||r.status==='waiting'):'')+button(r.arrived?'已签到':'签到','checkin',r.id,'',!s.published||r.arrived||r.status==='waiting')+(r.ticket==='approved'?button(r.redeemed?'已发票根':'核销票根','redeem',r.id,'',!r.arrived||r.redeemed):'')+'</div></div>').join('')+'</section>';
+}
+function report(c){
+ const rows=[['可用座位',s.seats],['有效报名',c.active],['确认到场',c.confirmed],['候补中',c.waiting],['实到人数',c.arrived],['上座率',pct(c.arrived,s.seats)],['已确认观众到场率',pct(s.rows.filter(r=>r.arrived&&r.status==='confirmed').length,c.confirmed)],['票根资格',c.approved],['票根已发',c.returned],['票根剩余',s.stock-c.returned],['累计递补',s.promoted||0]];
+ return '<h2>本期结案报表</h2><p class="muted">汇总随演示操作实时更新。</p><div class="grid">'+rows.map(([n,v])=>'<div class="card stat">'+n+'<strong>'+v+'</strong></div>').join('')+'</div><div class="card" style="margin-top:14px"><h3>复盘摘要</h3><p>本期已确认 '+c.confirmed+' 人，实际签到 '+c.arrived+' 人，现场还可使用 '+Math.max(0,s.seats-c.arrived)+' 个座位。已发 '+c.returned+' 张票根。</p><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,100*c.arrived/s.seats)+'%"></i></div></div>';
+}
+
+function promote(){while(counts().active<s.seats){const next=s.rows.find(r=>r.status==='waiting');if(!next)break;next.status='booked';s.promoted=(s.promoted||0)+1}}
+app.addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ if(e.target.id==='settings'&&role==='lead'&&!s.published){
+ if(+d.get('seats')<counts().active||+d.get('stock')<counts().approved){msg.textContent='座位或库存低于现有记录。';return}
+ Object.assign(s,{date:d.get('date'),topic:d.get('topic').trim(),duration:+d.get('duration'),seats:+d.get('seats'),stock:+d.get('stock')});save('已更新候选片单。');
+ }
+ if(e.target.id==='signup'&&role==='student'&&s.published){
+ const name=d.get('name').trim();if(!name)return;
+ if(s.rows.some(r=>r.id==='DEMO'&&r.status!=='cancelled'))return;
+ s.rows=s.rows.filter(r=>r.id!=='DEMO');
+ s.rows.push({id:'DEMO',name,status:counts().active<s.seats?'booked':'waiting',ticket:d.has('ticket')?'pending':'none'});save('报名已提交。');
+ }
+});
+function handleAction(e){
+ const feedback=filmPage.open?document.querySelector('#film-feedback'):null;
+ const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+ const {action,value}=b.dataset, r=s.rows.find(x=>x.id===(value||'DEMO'));
+ if(action==='preview-film'){previewFilm=Number(value);app.querySelector('.cover-stage').innerHTML=coverCard(previewFilm);openFilmCard(previewFilm);return}
+ if(action==='open-film'){openFilmCard(Number(value));return}
+ if(action==='tab'){tab=value;render();(feedback||msg).textContent='';return}
+ if(['choose','verify'].includes(action)&&(role!=='lead'||s.published))return;
+ if(action==='choose')s.chosen=+value;
+ if(action==='vote')s.votes=value;
+ if(action==='verify'){
+ const url=document.querySelector('#url'+value), terms=document.querySelector('#terms'+value).value.trim(),proof=document.querySelector('#proof'+value).value.trim();
+ if(!url.checkValidity()||!/^https?:\/\//.test(url.value)||!terms||!proof){(feedback||msg).textContent='请填写正片链接、观看条件及放映依据。';return}
+ const note=document.querySelector('#review-note'+value).value.trim();
+ const source=document.querySelector('#review-source'+value);
+ const reviewed=document.querySelector('#review-ok'+value).checked;
+ if(note&&(!source.value||!source.checkValidity()||!/^https?:\/\//.test(source.value))){(feedback||msg).textContent='记录疑点或提示时，请附可打开的依据链接。';return}
+ s.checks[value]={url:url.value,terms,proof,note,source:source.value,reviewed,at:new Date().toLocaleDateString('zh-CN')};
+ }
+ if(action==='publish'||action==='simulate'){
+ if(!candidates().some(x=>x.i===s.chosen)){(feedback||msg).textContent='请先选定符合总时长的影片。';return}
+ if(action==='publish'&&!s.checks[s.chosen]?.reviewed){(feedback||msg).textContent='请先保存本片的内容审看、片源及放映依据。';return}
+ s.published=true;s.simulated=action==='simulate';
+ }
+ if(action==='confirm'&&r.status==='booked')r.status='confirmed';
+ if(action==='cancel'&&!r.arrived){r.status='cancelled';promote()}
+ if(action==='approve'&&r.ticket==='pending'&&counts().approved<s.stock)r.ticket='approved';
+ if(action==='checkin'&&s.published&&['confirmed','booked'].includes(r.status))r.arrived=true;
+ if(action==='redeem'&&r.arrived&&r.ticket==='approved')r.redeemed=true;
+ save(({vote:'意向已记录。',simulate:'模拟报名已开放，可切换到学生视角。',publish:'报名已开放。',verify:'核验信息已保存。',checkin:'签到已登记。',redeem:'票根已核销。'})[action]);
+ if(filmPage.open&&['choose','verify'].includes(action)){openFilmCard(+value);document.querySelector('#film-feedback').textContent=action==='choose'?'已设为本期影片。':'核验信息已保存。';}
+}
+app.addEventListener('click',handleAction);
+filmPage.addEventListener('click',handleAction);
+addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);render()}});
+render();
+setHeroMotion();
+</script></html>
